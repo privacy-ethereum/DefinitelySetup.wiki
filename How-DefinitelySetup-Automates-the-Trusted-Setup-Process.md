@@ -1,3 +1,4 @@
+## Intro 
 
 Welcome back to our cryptography exploration series. Having covered what a Trusted Setup is and how it works in the world of zk-SNARKs, let's now delve into an exciting application that takes this process up a notch - DefinitelySetup. By seamlessly automating the Trusted Setup process, DefinitelySetup offers users a streamlined and user-friendly approach to this critical cryptographic ceremony. In this post, we'll break down how users can initiate a Trusted Setup ceremony, how the platform handles requests, and how you can monitor and contribute to ongoing ceremonies.
 
