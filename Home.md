@@ -7,7 +7,7 @@ A Trusted Setup ceremony is critical in the world of groth16 based SNARKs as it 
 From a first principles perspective, a Trusted Setup is essentially an exercise in distributing trust. We want to create a system (groth16 SNARK) where proofs can be verified quickly and efficiently. However, this system relies on parameters that could potentially undermine its integrity. To mitigate this, we perform a setup process that ensures that as long as one participant remains honest, the entire system's security is upheld.
 
 ## Comparison to Plonk(ish) Systems
-Turning our attention to Plonk, another established system for zk proofs, we notice similarities and differences between it and SNARKs. While both aim to provide succinct, verifiable computation, they differ in their verification times and proof sizes.
+Turning our attention to Plonk, another established system for zk proofs, we notice similarities and differences between it and groth16 based SNARKs. While both aim to provide succinct, verifiable computation, they differ in their verification times and proof sizes.
 
 Plonk systems tout universality, meaning a single trusted setup can be used for any circuit up to a given size. This advantage over many SNARKs is notable, as the latter usually necessitate a new trusted setup for each distinct circuit.
 
