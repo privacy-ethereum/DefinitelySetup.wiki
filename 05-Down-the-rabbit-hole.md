@@ -28,6 +28,6 @@ Nevertheless, the correctness of these computations doesn't leak any information
 
 ## Completion: The ceremony concludes once all participants have made their contributions. The final SRS is devoid of any 'toxic waste', having been transformed and discarded by all participants.
 
-For the final SRS to be secure, it's important that all participants act honestly, but the security of the system doesn't solely rely on perfect behavior from everyone. The protocol is designed to be secure even if some participants are dishonest, as long as there's at least one honest participant. 
+4. For the final SRS to be secure, it's important that all participants act honestly, but the security of the system doesn't solely rely on perfect behavior from everyone. The protocol is designed to be secure even if some participants are dishonest, as long as there's at least one honest participant. 
 
 The entire procedure utilizes the properties of the Discrete Logarithm Problem to inhibit any single party from retrieving the 'toxic waste' 's' unless they collude with every other participant. This pivotal attribute ensures the robustness of the ceremony against real-world scenarios where perfect behavior cannot always be guaranteed.
