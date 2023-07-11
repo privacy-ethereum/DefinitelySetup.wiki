@@ -50,7 +50,7 @@ The R1CS representation can be converted into a QAP. The goal of this conversion
 
 ## Generating the proof π
 
-Once we have the QAP, we can generate the proof `π = (A, B, C)` . These components of the proof serve as a cryptographic commitment to the values of the wires at each gate, without revealing the actual values. The pairings used to construct these proofs allow for efficient verification, while preserving the zero-knowledge property of the system. The proof is valid if the following equation holds in the target group of the pairing:
+Once we have the QAP, we can generate the proof `π = (π_a, π_b, π_a, π_c)` . These components of the proof serve as a cryptographic commitment to the values of the wires at each gate, without revealing the actual values. The pairings used to construct these proofs allow for efficient verification, while preserving the zero-knowledge property of the system. The proof is valid if the following equation holds in the target group of the pairing:
 
 - `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t))`
 
