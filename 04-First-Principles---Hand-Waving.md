@@ -36,17 +36,35 @@ The purpose of these additional elements is to allow the verifier to check compu
 
 To create a proof π for a statement x and witness w, the prover constructs:
 
-- A = e(g, g)^(alpha * s * a) * H^(s^(-z)), where e denotes the bilinear pairing, g is the generator of G1, a is the evaluation of the A polynomial at s, and z is the output of the zero testing polynomial evaluated at s.
-- B = e(g, g)^(beta * s * b), where b is the evaluation of the B polynomial at s.
-- C = e(g, g)^(gamma * s * c), where gamma is a different fixed generator of the multiplicative group of the finite field, and c is the evaluation of the C polynomial at s.
+### R1CS Representation: 
+In an R1CS, we represent the computation as a system of equations, where each equation ensures that the multiplication of two variables equals a third. The set of all equations can be represented in the form of a matrix. Each row corresponds to an equation, and each column corresponds to a variable.
 
-The proof π = (A, B, C) is valid if the following equation holds in the target group of the pairing:
+### QAP Representation: 
+The R1CS representation can be converted into a QAP. A QAP consists of three polynomials A(x), B(x), and C(x) that represent the left, right, and output wires of the R1CS, respectively. The goal of this conversion is to create a representation that allows us to check the computations in a more efficient manner, taking advantage of the algebraic properties of polynomials. This is done through a process called "Lagrange interpolation".
 
-- e(A, vk_1) * e(B, vk_2) = e(C, vk_3).
+### Lagrange Interpolation: 
+This is the process of finding a polynomial that passes through a given set of points. In the context of zk-SNARKs, we take the values of each wire in the R1CS for each gate and find a polynomial that passes through these points. The polynomial is constructed such that it equals the value of the wire at the corresponding gate and zero at all other gates.
+
+### Generating the proof π: 
+
+Once we have the QAP, we can generate the proof. 
+
+`A = e(g, g)^(alpha * s * a) * H^(s^(-z))`: Here, a is the evaluation of the A polynomial at the secret point s which represents the left wire of each multiplication gate in the R1CS. alpha is a random value that is chosen during the setup phase and kept secret, and H is the generator of the group G1. z is the output of the zero-testing polynomial evaluated at s. This component of the proof corresponds to the left wire of the R1CS.
+
+`B = e(g, g)^(beta * s * b)`: Similarly, b is the evaluation of the B polynomial at s, representing the right wire of each multiplication gate.
+
+`C = e(g, g)^(gamma * s * c)`: c is the evaluation of the C polynomial at s, representing the output wire of each multiplication gate.
+
+These components of the proof serve as a cryptographic commitment to the values of the wires at each gate, without revealing the actual values. The pairings used to construct these proofs allow for efficient verification, while preserving the zero-knowledge property of the system.
+
+
+The proof `π = (A, B, C)` is valid if the following equation holds in the target group of the pairing:
+
+- `e(A, vk_1) * e(B, vk_2) = e(C, vk_3).`
 
 More precisely, the prover takes into account the influence of both the public inputs and the private witness:
 
-- e(π_A, vk_1) * e(π_B, vk_2) = e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm)
+- `e(π_A, vk_1) * e(π_B, vk_2) = e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm)`
 
 This equation effectively checks the consistency of the computed values A, B, and C against the encoded values in the verification key. If they match, the proof verifies the statement without revealing the witness w or any additional information.
 
@@ -58,22 +76,23 @@ Once we have the polynomials A(s), B(s), and C(s) which encode the circuit, and 
 
 Consider the following:
 
-We have the equation A(s)*B(s) - C(s) = H(s)*Z(s), where Z(s) is a zero-testing polynomial. This holds if and only if the prover correctly evaluated the circuit.
+We have the equation `A(s)*B(s) - C(s) = H(s)*Z(s)`, where Z(s) is a zero-testing polynomial. This holds if and only if the prover correctly evaluated the circuit.
 If we evaluate the equation at a secret point s which is a root of the polynomial Z(s), the right-hand side H(s)*Z(s) will be zero, which means A(s)*B(s) = C(s).
 We have to prove this in the exponent which brings us to the pairing check.
 In the Groth16 scheme, a proof π for a statement x (which are the public inputs) and a witness w (which are the private inputs) is valid if the following equation holds in the target group of the pairing:
 
-e(π_A, π_B) = e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm)
+ `e(π_A, π_B) = e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm)`
 
 Where:
 
-π_A = e(g, g)^(alpha * s * a) * H^(s^(-z))
-π_B = e(g, g)^(beta * s * b)
-π_C = e(g, g)^(gamma * s * c)
+- `π_A = e(g, g)^(alpha * s * a) * H^(s^(-z))`
+- `π_B = e(g, g)^(beta * s * b)`
+- `π_C = e(g, g)^(gamma * s * c)`
+
 The left-hand side of the equation e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b) because of the bilinearity property of the pairing function. The right-hand side e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm) = e(g, g)^(gamma * s * c + alpha * s * (x1+x2+...+xm)).
 
-For the equation to hold true, we must have alpha * beta * s^2 * a * b = gamma * s * c + alpha * s * (x1+x2+...+xm), which reduces to a * b = c + (x1+x2+...+xm)/s, which is equivalent to our original assertion that A(s)*B(s) = C(s) + H(s)*Z(s) when H(s) evaluates to zero at the roots.
+For the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + alpha * s * (x1+x2+...+xm)`, which reduces to `a * b = c + (x1+x2+...+xm)/s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
 
-Thus, if the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking A(s) * B(s) - C(s) = H(s) * Z(s) in the exponent, upholding the integrity of the system.
+Thus, if the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking `A(s) * B(s) - C(s) = H(s) * Z(s)` in the exponent, upholding the integrity of the system.
 
 Sans some handwaving for simplification, this constitutes the mathematical basis of the Trusted Setup in the Groth16 zk-SNARK system.
