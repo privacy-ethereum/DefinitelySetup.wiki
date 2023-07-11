@@ -42,4 +42,6 @@ The proof π = (A, B, C) is valid if the following equation holds in the target 
 
 - e(A, vk_1) * e(B, vk_2) = e(C, vk_3).
 
+This equation effectively checks the consistency of the computed values A, B, and C against the encoded values in the verification key. If they match, the proof verifies the statement without revealing the witness w or any additional information.
+
 Sans some handwaving for simplification, this constitutes the mathematical basis of the Trusted Setup in the Groth16 zk-SNARK system.
