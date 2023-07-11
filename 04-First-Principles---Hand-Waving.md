@@ -78,8 +78,8 @@ Once we have the polynomials A(s), B(s), and C(s) which encode the circuit, and 
 
 Consider the following:
 
-We have the equation `A(s)*B(s) - C(s) = H(s)*Z(s)`, where Z(s) is a zero-testing polynomial. This holds if and only if the prover correctly evaluated the circuit.
-If we evaluate the equation at a secret point s which is a root of the polynomial Z(s), the right-hand side H(s)*Z(s) will be zero, which means A(s)*B(s) = C(s).
+We have the equation `A(s)*B(s) - C(s) = H(s)*Z(s)`, where `Z(s)` is a zero-testing polynomial. This holds if and only if the prover correctly evaluated the circuit.
+If we evaluate the equation at a secret point s which is a root of the polynomial `Z(s)`, the right-hand side` H(s)*Z(s)` will be zero, which means `A(s)*B(s) = C(s)`!
 We have to prove this in the exponent which brings us to the pairing check.
 In the Groth16 scheme, a proof π for a statement x (which are the public inputs) and a witness w (which are the private inputs) is valid if the following equation holds in the target group of the pairing:
 
@@ -91,7 +91,7 @@ Where:
 - `π_B = e(g, g)^(beta * s * b)`
 - `π_C = e(g, g)^(gamma * s * c)`
 
-The left-hand side of the equation e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b) because of the bilinearity property of the pairing function. The right-hand side e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm) = e(g, g)^(gamma * s * c + alpha * s * (x1+x2+...+xm)).
+The left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm) = e(g, g)^(gamma * s * c + alpha * s * (x1+x2+...+xm)).`
 
 For the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + alpha * s * (x1+x2+...+xm)`, which reduces to `a * b = c + (x1+x2+...+xm)/s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
 
