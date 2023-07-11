@@ -39,34 +39,20 @@ The purpose of these additional elements is to allow the verifier to check compu
 To create a proof π for a statement x and witness w, the prover must do a few transformations after representing the computation to reduce the problem.
 
 ## R1CS Representation
-In an R1CS, we represent the computation as a system of equations, where each equation ensures that the multiplication of two variables equals a third. The set of all equations can be represented in the form of a matrix. Each row corresponds to an equation, and each column corresponds to a variable.
-
-## QAP Representation
-The R1CS representation can be converted into a QAP. A QAP consists of three polynomials A(x), B(x), and C(x) that represent the left, right, and output wires of the R1CS, respectively. The goal of this conversion is to create a representation that allows us to check the computations in a more efficient manner, taking advantage of the algebraic properties of polynomials. This is done through a process called "Lagrange interpolation".
+In an R1CS, we represent the computation as a system of equations, where each equation ensures that the multiplication of two variables equals a third. The set of all equations can be represented in the form of a matrix. Each row corresponds to an equation, and each column corresponds to a variable. By convention, the first p elements of the witness vector are 1, followed by the public inputs and can be written as (w⋅A)∘(w⋅B)=w⋅C
 
 ## Lagrange Interpolation
 This is the process of finding a polynomial that passes through a given set of points. In the context of zk-SNARKs, we take the values of each wire in the R1CS for each gate and find a polynomial that passes through these points. The polynomial is constructed such that it equals the value of the wire at the corresponding gate and zero at all other gates.
 
+## QAP Representation
+The R1CS representation can be converted into a QAP. The goal of this conversion is to create a representation that allows us to check the computations in a more efficient manner, taking advantage of the algebraic properties of polynomials. This is done through a process called "Lagrange interpolation". A QAP consists of three polynomials A(t), B(t), and C(t) that represent the left, right, and output wires of the R1CS, respectively. This represents the problem in a polynomial form a(t) * b(t) - c(t)=h(t)⋅z(t). Here, z(t) is a "target polynomial" that has roots at the secret s values, and h(t) is a polynomial that encapsulates all the constraints of the problem calculated by dividing the polynomial (a(t) * b(t) - c(t)) by z(t). This step ensures that the original constraints of the problem are satisfied if and only if a(t)*b(t) - c(t) = h(t)*z(t) equals zero when evaluated. 
+
+
 ## Generating the proof π
 
-Once we have the QAP, we can generate the proof. 
+Once we have the QAP, we can generate the proof `π = (A, B, C)` . These components of the proof serve as a cryptographic commitment to the values of the wires at each gate, without revealing the actual values. The pairings used to construct these proofs allow for efficient verification, while preserving the zero-knowledge property of the system. The proof is valid if the following equation holds in the target group of the pairing:
 
-`A = e(g, g)^(alpha * s * a) * H^(s^(-z))`: Here, a is the evaluation of the A polynomial at the secret point s which represents the left wire of each multiplication gate in the R1CS. z is the output of the zero-testing polynomial evaluated at s. This component of the proof corresponds to the left wire of the R1CS.
-
-`B = e(g, g)^(beta * s * b)`: Similarly, b is the evaluation of the B polynomial at s, representing the right wire of each multiplication gate.
-
-`C = e(g, g)^(gamma * s * c)`: c is the evaluation of the C polynomial at s, representing the output wire of each multiplication gate.
-
-These components of the proof serve as a cryptographic commitment to the values of the wires at each gate, without revealing the actual values. The pairings used to construct these proofs allow for efficient verification, while preserving the zero-knowledge property of the system.
-
-
-The proof `π = (A, B, C)` is valid if the following equation holds in the target group of the pairing:
-
-- `e(A, vk_1) * e(B, vk_2) = e(C, vk_3).`
-
-More precisely, the prover takes into account the influence of both the public inputs and the private witness:
-
-- `e(π_A, vk_1) * e(π_B, vk_2) = e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm)`
+- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t))`
 
 This equation effectively checks the consistency of the computed values A, B, and C against the encoded values in the verification key. If they match, the proof verifies the statement without revealing the witness w or any additional information.
 
@@ -83,17 +69,17 @@ If we evaluate the equation at a secret point s which is a root of the polynomia
 We have to prove this in the exponent which brings us to the pairing check.
 In the Groth16 scheme, a proof π for a statement x (which are the public inputs) and a witness w (which are the private inputs) is valid if the following equation holds in the target group of the pairing:
 
- `e(π_A, π_B) = e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm)`
+- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm)`
 
 Where:
 
-- `π_A = e(g, g)^(alpha * s * a) * H^(s^(-z))`
-- `π_B = e(g, g)^(beta * s * b)`
-- `π_C = e(g, g)^(gamma * s * c)`
+- `π_A = G1(alpha * s * a)`
+- `π_B = G2(beta * s * b)`
+- `π_C = G1(gamma * s * c)` 
 
-The left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_C, vk_3) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm) = e(g, g)^(gamma * s * c + alpha * s * (x1+x2+...+xm)).`
+The left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_c, G) * e(π_h, G * Z(t)) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm) = e(g, g)^(gamma * s * c + hz * s + (x1+x2+...+xm)).`
 
-For the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + alpha * s * (x1+x2+...+xm)`, which reduces to `a * b = c + (x1+x2+...+xm)/s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
+For the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + hz * s + (x1+x2+...+xm)`, which after some manipulation reduces to something like `a * b = c + (x1+x2+...+xm)/s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
 
 Thus, if the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking `A(s) * B(s) - C(s) = H(s) * Z(s)` in the exponent, upholding the integrity of the system.
 
