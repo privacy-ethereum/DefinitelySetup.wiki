@@ -77,10 +77,10 @@ Where:
 - `π_B = G2(beta * s * b)`
 - `π_C = G1(gamma * s * c)` 
 
-The left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_c, G) * e(π_h, G * Z(t)) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm) = e(g, g)^(gamma * s * c + hz * s + (x1+x2+...+xm)).`
+Intuitively, the left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_c, G) * e(π_h, G * Z(t)) * e(g, vk_x1)^(x1) * e(g, vk_x2)^(x2) * ... * e(g, vk_xm)^(xm) = e(g, g)^(gamma * s * c + hz * s + (x1+x2+...+xm)).`
 
-For the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + hz * s + (x1+x2+...+xm)`, which after some manipulation reduces to something like `a * b = c + (x1+x2+...+xm)/s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
+WLOG, for the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + hz * s + (x1+x2+...+xm)`, which after some manipulation reduces to something like `a * b = c + (x1+x2+...+xm)/s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
 
 Thus, if the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking `A(s) * B(s) - C(s) = H(s) * Z(s)` in the exponent, upholding the integrity of the system.
 
-Sans some handwaving for simplification, this constitutes the mathematical basis of Groth16 based SNARKs.
+Sans some handwaving for simplification to make the math look nice, this constitutes a good mathematical basis for the inner workings of Groth16 based SNARKs.
