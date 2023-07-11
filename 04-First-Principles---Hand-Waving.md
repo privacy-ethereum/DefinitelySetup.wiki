@@ -5,7 +5,7 @@ A vital part of the Groth16 zk-SNARKs protocol is the Trusted Setup ceremony. It
 > Note that while this explanation aims to provide a fundamental understanding, implementing this system requires extensive knowledge in cryptography and careful consideration of all security implications.
 
 ## The Basics: An Overview of zk-SNARKs
-zk-SNARKs stem from the field of cryptography and are an application of "interactive proof systems." The fundamental idea is for a prover to convince a verifier of a particular statement's truthfulness, without disclosing anything except the validity of the statement.
+zk-SNARKs stem from the field of cryptography. The fundamental idea is for a prover to convince a verifier of a particular statement's truthfulness, without disclosing anything except the validity of the statement.
 
 In zk-SNARKs, the interaction between the prover and verifier is condensed into a single message - the proof. This proof can be checked by anyone for its validity. The term zk-SNARK stands for "Zero-Knowledge Succinct Non-Interactive ARguments of Knowledge":
 
