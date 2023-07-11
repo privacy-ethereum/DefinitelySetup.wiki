@@ -1,44 +1,45 @@
-A key part of Groth16 zk-SNARKs is the Trusted Setup process. It's a crucial step that involves the generation of parameters that are required for the zk-SNARK system to function. This process often involves the creation and destruction of a "toxic waste," which if mishandled, could compromise the security of the whole system. Please note this explanation has been heavily simplified to provide a conceptual understanding, implementing this system requires extensive knowledge in cryptography and careful consideration of all security implications.
+## Intro 
 
-## First Principles: zk-SNARKs in a Nutshell
+A vital part of the Groth16 zk-SNARKs protocol is the Trusted Setup ceremony. It's a necessary step that involves the creation of parameters that underpin this flavor of zk-SNARK. This process includes the generation and disposal of a so-called "toxic waste", which if not properly disposed of, could compromise the system's security. 
 
-zk-SNARKs are based on a concept in cryptography called "interactive proof systems." The idea is that a prover wants to convince a verifier that a certain statement is true, without revealing anything other than the veracity of the statement.
+> Note that while this explanation aims to provide a fundamental understanding, implementing this system requires extensive knowledge in cryptography and careful consideration of all security implications.
 
-In a zk-SNARK, the interaction between the prover and verifier is "compiled" into a single message (the proof) and any third party can check the validity of the proof. The term zk-SNARK stands for "Zero-Knowledge Succinct Non-Interactive ARguments of Knowledge":
+## The Basics: An Overview of zk-SNARKs
+zk-SNARKs stem from the field of cryptography and are an application of "interactive proof systems." The fundamental idea is for a prover to convince a verifier of a particular statement's truthfulness, without disclosing anything except the validity of the statement.
 
-* Zero-Knowledge: The verifier learns nothing but the validity of the statement.
-Succinct: The proof size is small and verification is efficient.
-* Non-Interactive: The proof is a single message, and verification doesn't require back-and-forth communication.
-* ARguments: The proof system is computationally sound, meaning a cheating prover can convince the verifier of a false statement only by breaking the cryptographic assumption (usually some form of discrete logarithm assumption).
-* Knowledge: The prover knows a witness or solution to the problem instance.
+In zk-SNARKs, the interaction between the prover and verifier is condensed into a single message - the proof. This proof can be checked by anyone for its validity. The term zk-SNARK stands for "Zero-Knowledge Succinct Non-Interactive ARguments of Knowledge":
 
-## Detailed Explanation: The Trusted Setup
+## Zero-Knowledge: The verifier learns nothing but the truth of the statement.
+* Succinct: The proof is compact, and verification is efficient.
+* Non-Interactive: The proof consists of a single message, and verification does not require back-and-forth communication.
+* ARguments: The proof system is computationally sound, i.e., a dishonest prover can only convince the verifier of a false statement by breaching the underlying cryptographic assumption (typically some variant of the discrete logarithm problem).
+* Knowledge: The prover possesses a witness or solution to the instance of the problem.
 
-The Trusted Setup is a critical process that generates the parameters used in the zk-SNARK system. The Setup is "trusted" because it involves the creation of an initial piece of information, often referred to as the "toxic waste," which must be destroyed for the system's security.
+## In-Depth Analysis: The Trusted Setup
+The Trusted Setup is an essential procedure that generates the parameters used in the zk-SNARK system. It's deemed "trusted" since it involves the creation of an initial secret element, often dubbed the "toxic waste", which must be discarded for the system's security.
 
-For Groth16, the Trusted Setup generates two sets of public parameters: the proving key (pk) and the verification key (vk).
+For Groth16, the Trusted Setup yields two sets of public parameters: the proving key (pk) and the verification key (vk).
 
-* Proving key (pk): Used by the prover to construct a proof.
-* Verification key (vk): Used by the verifier to verify a proof.
+- Proving key (pk): Used by the prover to construct a proof.
+- Verification key (vk): Used by the verifier to confirm the proof's validity.
 
-The construction of the parameters involves creating an initial instance of the toxic waste "s," which must be securely deleted after the generation of the parameters.
+The creation of these parameters necessitates the generation of an initial "toxic waste" 's', which must be securely discarded after the parameters are computed.
 
-In Groth16, the generation of the parameters involves computing certain pairings on elliptic curves. Given the nature of the operation, it requires a pairing-friendly elliptic curve.
+In Groth16, the parameter creation process involves the encoding of certain polynomials and their evaluations at a secret point on elliptic curves. This operation requires a pairing-friendly elliptic curve.
 
 For a circuit C with n gates, the setup generates:
 
-* Proving key (pk): {H^(alpha^i), H^(alpha^i * s), H^(alpha^i * s^2)} for i=0 to n, and {G^(alpha^i), G^(alpha^i * s), G^(alpha^i * s^2)} for i=0 to n, where H and G are generators of groups G1 and G2 respectively, alpha is a fixed generator of the multiplicative group of a finite field, and s is the "toxic waste".
-* Verification key (vk): (G^alpha, H^alpha, H^(alpha * s^n)).
+- Proving key (pk): Encoded polynomials A(s), B(s), C(s) in G1, and encoded evaluation of the QAP at the secret point s in G2: {A_i(s), B_i(s), C_i(s)} for i=0 to n and H^(s^(-d)), where A_i, B_i, C_i are the polynomials encoding the circuit, H and G are generators of groups G1 and G2 respectively, alpha is a fixed generator of the multiplicative group of a finite field, s is the "toxic waste", and d is the degree of the QAP.
+- Verification key (vk): Encoded evaluation of the QAP at the secret point s in G1, and G^(alpha * s^(-d)): (A(s), B(s), C(s), G^(alpha * s^(-d))).
 
 To create a proof π for a statement x and witness w, the prover constructs:
 
-* A = ∑_{i=0}^{n} (w_i * pk_i) in G1.
-* B = ∑_{i=0}^{n} (w_i * pk_{n+i}) in G2.
-* C = ∑_{i=0}^{n} (w_i * pk_{2n+i}) in G1.
+- A = e(g, g)^(alpha * s * a) * H^(s^(-z)), where e denotes the bilinear pairing, g is the generator of G1, a is the evaluation of the A polynomial at s, and z is the output of the zero testing polynomial evaluated at s.
+- B = e(g, g)^(beta * s * b), where b is the evaluation of the B polynomial at s.
+- C = e(g, g)^(gamma * s * c), where gamma is a different fixed generator of the multiplicative group of the finite field, and c is the evaluation of the C polynomial at s.
 
-The proof π = (A, B, C) is a valid proof if the following equation holds in the target group of the pairing:
+The proof π = (A, B, C) is valid if the following equation holds in the target group of the pairing:
 
-* e(A, vk_1) * e(B, vk_2) = e(C, vk_3).
+- e(A, vk_1) * e(B, vk_2) = e(C, vk_3).
 
-These are the mathematical foundations of the Trusted Setup in the Groth16 zk-SNARKs system. It's crucial to destroy the "toxic waste" s after the setup to maintain the integrity and security of the system.
-
+Sans some handwaving for simplification, this constitutes the mathematical basis of the Trusted Setup in the Groth16 zk-SNARK system.
