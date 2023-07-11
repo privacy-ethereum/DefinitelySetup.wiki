@@ -34,7 +34,7 @@ For a circuit C with n gates, the setup generates:
 
 The purpose of these additional elements is to allow the verifier to check computations involving both the public inputs and the private witness. The encoding ensures that the proof must correctly incorporate the public inputs x_i in order to pass the verification check.
 
-***
+## In-Depth Analysis: Tying it all back together
 
 To create a proof π for a statement x and witness w, the prover constructs:
 
