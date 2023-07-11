@@ -29,7 +29,7 @@ In Groth16, the parameter creation process involves the encoding of certain poly
 
 For a circuit C with n gates, the setup generates:
 
-- Proving key (pk): Encoded polynomials A(s), B(s), C(s) in G1, and encoded evaluation of the QAP at the secret point s in G2: {A_i(s), B_i(s), C_i(s)} for i=0 to n and H^(s^(-d)), where A_i, B_i, C_i are the polynomials encoding the circuit, H and G are generators of groups G1 and G2 respectively, alpha is a fixed generator of the multiplicative group of a finite field, s is the "toxic waste", and d is the degree of the QAP.
+- Proving key (pk): Encoded polynomials A(s), B(s), C(s) in G1, and encoded evaluation of the QAP at the secret point s in G2: {A_i(s), B_i(s), C_i(s)} for i=0 to n and H^(s^(-d)), where A_i, B_i, C_i are the polynomials encoding the circuit, H and G are generators of groups G1 and G2 respectively, s is the "toxic waste", and d is the degree of the QAP.
 - Verification key (vk): Encoded evaluation of the QAP at the secret point s in G1, and G^(alpha * s^(-d)): (A(s), B(s), C(s), G^(alpha * s^(-d))).
 
 To create a proof π for a statement x and witness w, the prover constructs:
