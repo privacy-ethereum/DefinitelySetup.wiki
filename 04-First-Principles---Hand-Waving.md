@@ -51,7 +51,7 @@ This is the process of finding a polynomial that passes through a given set of p
 
 Once we have the QAP, we can generate the proof. 
 
-`A = e(g, g)^(alpha * s * a) * H^(s^(-z))`: Here, a is the evaluation of the A polynomial at the secret point s which represents the left wire of each multiplication gate in the R1CS. alpha is a random value that is chosen during the setup phase and kept secret, and H is the generator of the group G1. z is the output of the zero-testing polynomial evaluated at s. This component of the proof corresponds to the left wire of the R1CS.
+`A = e(g, g)^(alpha * s * a) * H^(s^(-z))`: Here, a is the evaluation of the A polynomial at the secret point s which represents the left wire of each multiplication gate in the R1CS. z is the output of the zero-testing polynomial evaluated at s. This component of the proof corresponds to the left wire of the R1CS.
 
 `B = e(g, g)^(beta * s * b)`: Similarly, b is the evaluation of the B polynomial at s, representing the right wire of each multiplication gate.
 
