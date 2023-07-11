@@ -97,4 +97,4 @@ For the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma 
 
 Thus, if the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking `A(s) * B(s) - C(s) = H(s) * Z(s)` in the exponent, upholding the integrity of the system.
 
-Sans some handwaving for simplification, this constitutes the mathematical basis of the Trusted Setup in the Groth16 zk-SNARK system.
+Sans some handwaving for simplification, this constitutes the mathematical basis of Groth16 based SNARKs.
