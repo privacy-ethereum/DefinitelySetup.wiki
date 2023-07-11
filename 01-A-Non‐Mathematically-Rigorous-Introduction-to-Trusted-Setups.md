@@ -1,3 +1,5 @@
+## Intro
+
 Cracking the code of cryptography can feel like solving a mystery. Today, we're zeroing in on a real head-scratcher: the 'Trusted Setup.' Let's break this down, cutting out the fluff, and diving straight into groth16 SNARKs. No fancy jargon. We'll keep it simple.
 
 ## So, what's a Trusted Setup?
