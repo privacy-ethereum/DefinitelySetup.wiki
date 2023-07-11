@@ -45,7 +45,7 @@ In an R1CS, we represent the computation as a system of equations, where each eq
 This is the process of finding a polynomial that passes through a given set of points. In the context of zk-SNARKs, we take the values of each wire in the R1CS for each gate and find a polynomial that passes through these points. The polynomial is constructed such that it equals the value of the wire at the corresponding gate and zero at all other gates.
 
 ## QAP Representation
-The R1CS representation can be converted into a QAP. The goal of this conversion is to create a representation that allows us to check the computations in a more efficient manner, taking advantage of the algebraic properties of polynomials. This is done through a process called "Lagrange interpolation". A QAP consists of three polynomials A(t), B(t), and C(t) that represent the left, right, and output wires of the R1CS, respectively. This represents the problem in a polynomial form a(t) * b(t) - c(t)=h(t)⋅z(t). Here, z(t) is a "target polynomial" that has roots at the secret s values, and h(t) is a polynomial that encapsulates all the constraints of the problem calculated by dividing the polynomial (a(t) * b(t) - c(t)) by z(t). This step ensures that the original constraints of the problem are satisfied if and only if a(t)*b(t) - c(t) = h(t)*z(t) equals zero when evaluated. 
+The R1CS representation can be converted into a QAP. The goal of this conversion is to create a representation that allows us to check the computations in a more efficient manner, taking advantage of the algebraic properties of polynomials. This is done through a process called "Lagrange interpolation". A QAP consists of three polynomials A(t), B(t), and C(t) that represent the left, right, and output wires of the R1CS, respectively. This represents the problem in a polynomial form `a(t) * b(t) - c(t)=h(t)⋅z(t)`. Here, z(t) is a "target polynomial" that has roots at the secret s values, and h(t) is a polynomial that encapsulates all the constraints of the problem calculated by dividing the polynomial `(a(t) * b(t) - c(t))` by `z(t)`. This step ensures that the original constraints of the problem are satisfied if and only if `a(t)*b(t) - c(t) = h(t)*z(t)` equals zero when evaluated. 
 
 
 ## Generating the proof π
@@ -54,7 +54,7 @@ Once we have the QAP, we can generate the proof `π = (π_a, π_b, π_a, π_c)` 
 
 - `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t))`
 
-This equation effectively checks the consistency of the computed values A, B, and C against the encoded values in the verification key. If they match, the proof verifies the statement without revealing the witness w or any additional information.
+This equation effectively checks the consistency of the computed values A, B, and C against the encoded values in the verification key. If they match, the proof verifies the statement without revealing the private inputs or any additional information.
 
 ## Handwaving
 
@@ -70,15 +70,15 @@ We have to prove this in the exponent which brings us to the pairing check.
 In the Groth16 scheme, a proof π for a statement x (which are the public inputs) and a witness w (which are the private inputs) is valid if the following equation holds in the target group of the pairing:
 
 
-- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(∑​wi​⋅(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)⋅G1​)​, G2​)
-- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(wi(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)),G2) * ... * e(wm(β⋅Am​(X)+α⋅Bm​(X)+Cm(X)),G2))`
-- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(x1,G2) * e(x2,G2) * ... * e(xm,G2))`
+- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(∑​wi​⋅(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)⋅G​)​, G)`
+- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(wi(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)),G) * ... * e(wm(β⋅Am​(X)+α⋅Bm​(X)+Cm(X)),G))`
+- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(x1,G) * e(x2,G) * ... * e(xm,G))`
 
 Where:
 
-- `π_A = G1(alpha * s * a)`
-- `π_B = G2(beta * s * b)`
-- `π_C = G1(gamma * s * c)` 
+- `π_a = G1(alpha * s * a)`
+- `π_b = G2(beta * s * b)`
+- `π_c = G1(gamma * s * c)` 
 
 NOTE: a,b,c are the evaluations ('commitments') to the polynomials from earlier. 
 
