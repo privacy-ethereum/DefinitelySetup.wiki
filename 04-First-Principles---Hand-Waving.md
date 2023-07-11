@@ -34,18 +34,20 @@ For a circuit C with n gates, the setup generates:
 
 The purpose of these additional elements is to allow the verifier to check computations involving both the public inputs and the private witness. The encoding ensures that the proof must correctly incorporate the public inputs x_i in order to pass the verification check.
 
+***
+
 To create a proof π for a statement x and witness w, the prover constructs:
 
-### R1CS Representation: 
+## R1CS Representation: 
 In an R1CS, we represent the computation as a system of equations, where each equation ensures that the multiplication of two variables equals a third. The set of all equations can be represented in the form of a matrix. Each row corresponds to an equation, and each column corresponds to a variable.
 
-### QAP Representation: 
+## QAP Representation: 
 The R1CS representation can be converted into a QAP. A QAP consists of three polynomials A(x), B(x), and C(x) that represent the left, right, and output wires of the R1CS, respectively. The goal of this conversion is to create a representation that allows us to check the computations in a more efficient manner, taking advantage of the algebraic properties of polynomials. This is done through a process called "Lagrange interpolation".
 
-### Lagrange Interpolation: 
+## Lagrange Interpolation: 
 This is the process of finding a polynomial that passes through a given set of points. In the context of zk-SNARKs, we take the values of each wire in the R1CS for each gate and find a polynomial that passes through these points. The polynomial is constructed such that it equals the value of the wire at the corresponding gate and zero at all other gates.
 
-### Generating the proof π: 
+## Generating the proof π: 
 
 Once we have the QAP, we can generate the proof. 
 
