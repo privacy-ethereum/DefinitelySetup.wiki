@@ -70,7 +70,7 @@ We have to prove this in the exponent which brings us to the pairing check.
 In the Groth16 scheme, a proof π for a statement x (which are the public inputs) and a witness w (which are the private inputs) is valid if the following equation holds in the target group of the pairing:
 
 
-- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) 
+- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t))`
 - `e(π_a, π_b) = e(π_c', G) * e(π_h, G * Z(t)) * e(wi(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)),G) * ... * e(wm(β⋅Am​(X)+α⋅Bm​(X)+Cm(X)),G))`
 - `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(x1,G) * e(x2,G) * ... * e(xm,G))`
 
