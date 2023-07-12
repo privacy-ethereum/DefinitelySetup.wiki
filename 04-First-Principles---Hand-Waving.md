@@ -39,7 +39,7 @@ The purpose of these additional elements is to allow the verifier to check compu
 To create a proof π for a statement x and witness w, the prover must do a few transformations after representing the computation to reduce the problem.
 
 ## R1CS Representation
-In an R1CS, we represent the computation as a system of equations, where each equation ensures that the multiplication of two variables equals a third. The set of all equations can be represented in the form of a matrix. Each row corresponds to an equation, and each column corresponds to a variable. By convention, the first p elements of the witness vector are 1, followed by the public inputs and can be written as (w⋅A)∘(w⋅B)=w⋅C
+In an R1CS, we represent the computation as a system of equations, where each equation ensures that the multiplication of two variables equals a third. The set of all equations can be represented in the form of a matrix. Each row corresponds to an equation, and each column corresponds to a variable. By convention, the first element is 1, followed by the public inputs and can be written as (w⋅A)∘(w⋅B)=w⋅C
 
 ## Lagrange Interpolation
 This is the process of finding a polynomial that passes through a given set of points. In the context of zk-SNARKs, we take the values of each wire in the R1CS for each gate and find a polynomial that passes through these points. The polynomial is constructed such that it equals the value of the wire at the corresponding gate and zero at all other gates.
