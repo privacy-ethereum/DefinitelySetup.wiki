@@ -84,7 +84,7 @@ NOTE: a,b,c are the evaluations ('commitments') to the polynomials from earlier.
 
 Intuitively, the left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_c, G) * e(π_h, G * Z(t)) + e(∑​wi​⋅(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)⋅G1​)​, G2​) = e(g, g)^(gamma * s * c + hz * s + (x1+x2+...+xm)).`
 
-WLOG, for the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + hz * s + (x1+x2+...+xm)`, which after some manipulation reduces to something like `a * b = c + (x1+x2+...+xm)/s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
+WLOG, for the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + hz * s + (x1+x2+...+xm)`, which after some manipulation reduces to something like `a * b = c + (x1+x2+...+xm)/s - gamma*s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
 
 Thus, if the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking `A(s) * B(s) - C(s) = H(s) * Z(s)` in the exponent, upholding the integrity of the system.
 
