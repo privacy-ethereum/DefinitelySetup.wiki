@@ -71,18 +71,18 @@ In the Groth16 scheme, a proof π for a statement x (which are the public inputs
 
 
 - `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(∑​wi​⋅(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)⋅G​)​, G)`
-- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(wi(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)),G) * ... * e(wm(β⋅Am​(X)+α⋅Bm​(X)+Cm(X)),G))`
+- `e(π_a, π_b) = e(π_c', G) * e(π_h, G * Z(t)) * e(wi(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)),G) * ... * e(wm(β⋅Am​(X)+α⋅Bm​(X)+Cm(X)),G))`
 - `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(x1,G) * e(x2,G) * ... * e(xm,G))`
 
 Where:
 
 - `π_a = G1(alpha * s * a)`
 - `π_b = G2(beta * s * b)`
-- `π_c = G1(gamma * s * c)` 
+- `π_c' = G1(gamma * s * c)` 
 
 NOTE: a,b,c are the evaluations ('commitments') to the polynomials from earlier. 
 
-Intuitively, the left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_c, G) * e(π_h, G * Z(t)) + e(∑​wi​⋅(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)⋅G1​)​, G2​) = e(g, g)^(gamma * s * c + hz * s + (x1+x2+...+xm)).`
+Intuitively, the left-hand side of the equation `e(π_A, π_B) = e(g, g)^(alpha * beta * s^2 * a * b)` because of the bilinearity property of the pairing function. The right-hand side `e(π_c', G) * e(π_h, G * Z(t)) + e(∑​wi​⋅(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)⋅G1​)​, G2​) = e(g, g)^(gamma * s * c + hz * s + (x1+x2+...+xm)).`
 
 WLOG, for the equation to hold true, we must have `alpha * beta * s^2 * a * b = gamma * s * c + hz * s + (x1+x2+...+xm)`, which after some manipulation reduces to something like `a * b = c + (x1+x2+...+xm)/s - gamma*s`, which is equivalent to our original assertion that `A(s)*B(s) = C(s) + H(s)*Z(s)` when H(s) evaluates to zero at the roots.
 
