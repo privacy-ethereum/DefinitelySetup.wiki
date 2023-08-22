@@ -71,17 +71,8 @@ In the Groth16 scheme, a proof π for a statement x (which are the public inputs
 
 
 - `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t))`
-- `e(π_a, π_b) = e(π_c', G) * e(π_h, G * Z(t)) * e(wi(β⋅Ai​(X)+α⋅Bi​(X)+Ci​(X)),G) * ... * e(wm(β⋅Am​(X)+α⋅Bm​(X)+Cm(X)),G))`
-- `e(π_a, π_b) = e(π_c, G) * e(π_h, G * Z(t)) * e(x1,G) * e(x2,G) * ... * e(xm,G))`
 
-Where:
 
-- `π_a = G1(alpha * s * a)`
-- `π_b = G2(beta * s * b)`
-- `π_c' = G1(gamma * s * c)` 
-
-NOTE: a,b,c are the evaluations ('commitments') to the polynomials from earlier. 
-
-Thus, if the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking `A(s) * B(s) - C(s) = H(s) * Z(s)` in the exponent, upholding the integrity of the system.
+If the verification equation holds, the prover has correctly computed the circuit with both public and private inputs, demonstrating the knowledge of a solution to the given QAP instance. The pairing check, therefore, ends up checking `A(s) * B(s) - C(s) = H(s) * Z(s)` in the exponent, upholding the integrity of the system.
 
 Sans some handwaving for simplification to make the math look nice, this constitutes a good mathematical basis for the inner workings of Groth16 based SNARKs.
